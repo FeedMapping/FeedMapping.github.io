@@ -3,16 +3,16 @@ user: eq19
 span: span5
 title: eQuantum
 repository: FeedMapping/FeedMapping.github.io
-action: Chetabahana/track/actions/runs/16081249737
+action: Chetabahana/track/actions/runs/49261570635
 description: eQuantum Project - Assign Prime Identity
 
-#debug:
-#  dist: false
-#  compress: true
-#  shortcodes: true
+debug:
+  dist: false
+  compress: true
+  shortcodes: true
 
 lsi: false
-incremental: true
+incremental: false
 highlighter: rouge
 plugins_dir: _plugins
 
@@ -23,22 +23,31 @@ kramdown:
   math_engine: mathjax
   syntax_highlighter: rouge
 
+mathjax:
+  tex:
+    inlineMath:
+      - ["$", "$"]
+      - ["\\(", "\\)"]
+    displayMath:
+      - ["$$", "$$"]
+      - ["\\[", "\\]"]
+  svg:
+    fontCache: "global"
+
 readme_index:
   with_frontmatter: true
 
 exclude:
   - LICENSE
   - vendor/
-  - action.yml  
+  - action.yml
   - Dockerfile
 
 plugins:
-  - jemoji
   - jekyll-gist
   - jekyll-avatar
   - jekyll-mentions
   - jekyll-paginate
-  - jekyll-coffeescript
   - jekyll-readme-index
   - jekyll-default-layout
   - jekyll-relative-links
