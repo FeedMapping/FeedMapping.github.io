@@ -157,8 +157,9 @@ runs:
 
         fi
 
-    - name: ⚧️ Rerun workflow if failed
-      if: ${{ failure() && github.job == 'parsering' && env.SKIP_REMAINING_STEPS != 'true' }}
+    - name: ⚧️ Rerun workflow if canceled or failed
+      if: ${{ (github.job == 'parsering' && env.RUN_MODE != 'MEC_30') || 
+        (failure() && github.job == 'parsering' && env.SKIP_REMAINING_STEPS != 'true') }}
       shell: bash
       run: |
         gh workflow run "main.yml" --repo "$REPO_NAME" \
